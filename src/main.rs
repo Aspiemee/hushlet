@@ -1,13 +1,10 @@
 use hushlet::{haar_pair, inverse_haar_pair};
+use hushlet::hard_threshold;
+use hushlet::soft_threshold;
 
 fn main() {
-    let (approximation, signal) = haar_pair(4.0, 2.0);
+    let mut data: [f32; 4] = [1.0, -1.9, 0.5, 3.0];
+    soft_threshold(&mut data, 1.5);
 
-    println!("Approximation: {:.2}", approximation);
-    println!("Details: {:.2}", signal);
-
-    let (left, right) = inverse_haar_pair(approximation, signal);
-
-    println!("Signal: {:.2}", left);
-    println!("Right: {:.2}", right);
+    dbg!(data);
 }
